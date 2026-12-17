@@ -8,9 +8,10 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(capslip WIN32
     src/main.cpp
     src/slip_detector.hpp
+    src/stats_store.hpp
 )
 
-target_link_libraries(capslip PRIVATE user32)
+target_link_libraries(capslip PRIVATE user32 shell32)
 
 if(MSVC)
     target_compile_options(capslip PRIVATE /W4 /WX /O2)
